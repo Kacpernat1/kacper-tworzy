@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kacper Tworzy — gry edukacyjne i Untold Vault</title>
-<meta name="description" content="Kacper Tworzy: gry edukacyjne Młody Elektryk i Po prostu fizyka oraz kanał Untold Vault o tajemnicach. Educational games and the Untold Vault mystery channel.">
+<meta name="description" content="Kacper Tworzy: gry edukacyjne Młody Elektryk i Po prostu fizyka, paczki assetów Godot 4 oraz kanał Untold Vault o tajemnicach. Educational games, Godot 4 asset packs and the Untold Vault mystery channel.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta property="og:title" content="Kacper Tworzy">
 <meta property="og:description" content="Gry edukacyjne: Młody Elektryk i Po prostu fizyka. Kanał Untold Vault.">
@@ -66,6 +66,19 @@ h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:6px}
 .shots img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
 .game-actions{padding:0 24px 26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .note{color:var(--muted);font-size:.92rem}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.pack img.cover{width:100%;display:block;border-bottom:1px solid var(--line)}
+.pack-body{padding:20px 22px 8px;flex:1}
+.pack-body h3{font-size:1.3rem;line-height:1.25}
+.pack-body p{color:var(--muted);margin-top:8px}
+.pack .features{margin:14px 0 6px}
+.pack-actions{padding:12px 22px 22px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.price .now{font-size:1.55rem;font-weight:800;color:var(--navy)}
+.price .was{color:var(--muted);text-decoration:line-through;font-weight:600}
+.price .off{background:#fff1cf;color:#9a6b00;font-weight:800;font-size:.78rem;padding:3px 11px;border-radius:999px}
+.pack-actions .note{display:block;margin:8px 0 14px}
 .vault{background:linear-gradient(135deg,#141c33,#24335c);color:#f3ecd9;border-radius:var(--radius);padding:36px 30px;box-shadow:var(--shadow)}
 .vault h3{font-size:1.7rem;margin-bottom:8px}
 .vault p{color:#c9d2e8;max-width:680px}
@@ -101,6 +114,7 @@ footer a:hover{text-decoration:underline}
     <span class="brand">Kacper Tworzy</span>
     <nav>
       <a href="#gry" data-pl="Gry" data-en="Games">Gry</a>
+      <a href="#assety" data-pl="Paczki Godot" data-en="Godot kits">Paczki Godot</a>
       <a href="#vault" data-pl="Untold Vault" data-en="Untold Vault">Untold Vault</a>
       <a href="#kontakt" data-pl="Kontakt" data-en="Contact">Kontakt</a>
       <span class="lang">
@@ -178,7 +192,7 @@ footer a:hover{text-decoration:underline}
         <img class="icon" src="assets/fizyka-ikona.jpg" alt="Ikona gry Po prostu fizyka">
         <div>
           <h3 data-pl="Po prostu fizyka" data-en="Just Physics">Po prostu fizyka</h3>
-          <span class="badge soon" data-pl="Wkrótce" data-en="Coming soon">Wkrótce</span>
+          <span class="badge" data-pl="Dostępna za darmo" data-en="Available for free">Dostępna za darmo</span>
         </div>
       </div>
       <div class="game-body">
@@ -200,13 +214,84 @@ footer a:hover{text-decoration:underline}
         <img src="assets/fizyka-3.jpg" alt="Po prostu fizyka — ekran startowy" loading="lazy">
       </div>
       <div class="game-actions">
+        <a class="btn btn-gold" href="https://kacper-tworzy.itch.io/po-prostu-fizyka-just-physics" target="_blank" rel="noopener"
+           data-pl="Zagraj na itch.io" data-en="Play on itch.io">Zagraj na itch.io</a>
         <span class="note"
-              data-pl="Gra jest w produkcji. Obserwuj TikToka, żeby nie przegapić premiery."
-              data-en="The game is in production. Follow on TikTok so you don't miss the launch.">
-          Gra jest w produkcji. Obserwuj TikToka, żeby nie przegapić premiery.
+              data-pl="Darmowa — 16 misji statyki, po polsku i po angielsku."
+              data-en="Free — 16 statics missions, in Polish and English.">
+          Darmowa — 16 misji statyki, po polsku i po angielsku.
         </span>
       </div>
     </article>
+  </section>
+
+  <section id="assety">
+    <h2 data-pl="Paczki assetów do Godota" data-en="Godot asset packs">Paczki assetów do Godota</h2>
+    <p class="sub"
+       data-pl="Silniki moich gier jako gotowe paczki dla twórców: solver, generator zadań i system misji w czystym GDScript. Wrzucasz do projektu Godot 4 i budujesz własną grę edukacyjną."
+       data-en="The engines behind my games as ready-made packs for creators: a solver, a task generator and a missions system in pure GDScript. Drop one into your Godot 4 project and build your own educational game.">
+      Silniki moich gier jako gotowe paczki dla twórców: solver, generator zadań i system misji w czystym GDScript. Wrzucasz do projektu Godot 4 i budujesz własną grę edukacyjną.
+    </p>
+
+    <div class="packs">
+      <article class="pack">
+        <img class="cover" src="assets/dc-kit.jpg" alt="DC Circuits Kit for Godot 4 — okładka paczki" loading="lazy">
+        <div class="pack-body">
+          <h3>DC Circuits Kit for Godot 4</h3>
+          <p data-pl="Prawdziwa symulacja obwodów prądu stałego do Twojej gry: solver liczy napięcia i prądy, diody LED przepalają się bez rezystora, a generator tworzy zadania z krokami rozwiązania — ten sam silnik co w „Młodym Elektryku”."
+             data-en="Real DC circuit simulation for your game: the solver computes voltages and currents, LEDs burn out without a resistor, and the generator creates tasks with solution steps — the same engine as in Young Electrician.">
+            Prawdziwa symulacja obwodów prądu stałego do Twojej gry: solver liczy napięcia i prądy, diody LED przepalają się bez rezystora, a generator tworzy zadania z krokami rozwiązania — ten sam silnik co w „Młodym Elektryku”.
+          </p>
+          <div class="features">
+            <span data-pl="Solver obwodów DC" data-en="DC circuit solver">Solver obwodów DC</span>
+            <span data-pl="Generator zadań" data-en="Task generator">Generator zadań</span>
+            <span data-pl="System misji i XP" data-en="Missions &amp; XP system">System misji i XP</span>
+            <span>Godot 4 · GDScript</span>
+          </div>
+        </div>
+        <div class="pack-actions">
+          <div class="price">
+            <span class="now" data-pl="9,89 USD" data-en="$9.89">9,89 USD</span>
+            <span class="was" data-pl="14,99 USD" data-en="$14.99">14,99 USD</span>
+            <span class="off" data-pl="Promocja startowa −34%" data-en="Launch sale −34%">Promocja startowa −34%</span>
+          </div>
+          <span class="note"
+                data-pl="Cena promocyjna do 10.01.2027."
+                data-en="Sale price until January 10, 2027.">Cena promocyjna do 10.01.2027.</span>
+          <a class="btn btn-gold" href="https://kacper-tworzy.itch.io/dc-circuits-kit-for-godot-4" target="_blank" rel="noopener"
+             data-pl="Zobacz na itch.io" data-en="View on itch.io">Zobacz na itch.io</a>
+        </div>
+      </article>
+
+      <article class="pack">
+        <img class="cover" src="assets/statics-kit.jpg" alt="Statics Kit for Godot 4 — okładka paczki" loading="lazy">
+        <div class="pack-body">
+          <h3>Statics Kit for Godot 4</h3>
+          <p data-pl="Prawdziwa statyka belki do Twojej gry: reakcje podpór, wykresy sił tnących i momentów gnących (T/M), generator zadań i system misji z XP — ten sam silnik co w „Po prostu fizyka”."
+             data-en="Real beam statics for your game: support reactions, shear and bending-moment (T/M) diagrams, a task generator and a missions &amp; XP system — the same engine as in Just Physics.">
+            Prawdziwa statyka belki do Twojej gry: reakcje podpór, wykresy sił tnących i momentów gnących (T/M), generator zadań i system misji z XP — ten sam silnik co w „Po prostu fizyka”.
+          </p>
+          <div class="features">
+            <span data-pl="Solver statyki belki" data-en="Beam statics solver">Solver statyki belki</span>
+            <span data-pl="Generator zadań" data-en="Task generator">Generator zadań</span>
+            <span data-pl="System misji i XP" data-en="Missions &amp; XP system">System misji i XP</span>
+            <span>Godot 4 · GDScript</span>
+          </div>
+        </div>
+        <div class="pack-actions">
+          <div class="price">
+            <span class="now" data-pl="9,89 USD" data-en="$9.89">9,89 USD</span>
+            <span class="was" data-pl="14,99 USD" data-en="$14.99">14,99 USD</span>
+            <span class="off" data-pl="Promocja startowa −34%" data-en="Launch sale −34%">Promocja startowa −34%</span>
+          </div>
+          <span class="note"
+                data-pl="Cena promocyjna do 10.01.2027."
+                data-en="Sale price until January 10, 2027.">Cena promocyjna do 10.01.2027.</span>
+          <a class="btn btn-gold" href="https://kacper-tworzy.itch.io/statics-kit-godot-4" target="_blank" rel="noopener"
+             data-pl="Zobacz na itch.io" data-en="View on itch.io">Zobacz na itch.io</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section id="vault">
@@ -236,10 +321,10 @@ footer a:hover{text-decoration:underline}
         <div class="handle">@kacper_tworzy</div>
         <div class="desc" data-pl="Gry i historie ze studiów" data-en="Games and college stories">Gry i historie ze studiów</div>
       </a>
-      <a href="https://kacper-tworzy.itch.io/mlody-elektryk" target="_blank" rel="noopener">
+      <a href="https://kacper-tworzy.itch.io/" target="_blank" rel="noopener">
         <div class="where">itch.io</div>
         <div class="handle">kacper-tworzy</div>
-        <div class="desc" data-pl="Zagraj w Młodego Elektryka za darmo" data-en="Play Young Electrician for free">Zagraj w Młodego Elektryka za darmo</div>
+        <div class="desc" data-pl="Gry za darmo i paczki assetów Godot" data-en="Free games and Godot asset packs">Gry za darmo i paczki assetów Godot</div>
       </a>
       <a href="https://youtube.com/@TheUntoldVaultFiles" target="_blank" rel="noopener">
         <div class="where">YouTube</div>
