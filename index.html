@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kacper Tworzy — gry edukacyjne i Untold Vault</title>
+<meta name="description" content="Kacper Tworzy: gry edukacyjne Młody Elektryk i Po prostu fizyka oraz kanał Untold Vault o tajemnicach. Educational games and the Untold Vault mystery channel.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="Kacper Tworzy">
+<meta property="og:description" content="Gry edukacyjne: Młody Elektryk i Po prostu fizyka. Kanał Untold Vault.">
+<meta property="og:image" content="assets/logo.jpg">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#fff8ec; --paper:#fffdf7; --ink:#22304a; --muted:#5b6a82;
+  --gold:#f5b921; --gold-dark:#d99a06; --navy:#1d2b4f; --card:#ffffff;
+  --line:#f0e2c4; --radius:20px;
+  --shadow:0 10px 30px rgba(120,85,10,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); line-height:1.55;
+  background:
+    linear-gradient(rgba(245,185,33,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,185,33,.07) 1px,transparent 1px),
+    var(--bg);
+  background-size:28px 28px;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,248,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+.nav img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow)}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:.2px}
+.nav nav{margin-left:auto;display:flex;gap:18px;align-items:center}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.nav nav a:hover{color:var(--gold-dark)}
+.lang{display:flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:5px 13px;font-weight:800;cursor:pointer;color:var(--muted);font-size:.85rem}
+.lang button.active{background:var(--gold);color:var(--navy)}
+.hero{text-align:center;padding:56px 0 40px}
+.hero .logo{width:170px;height:170px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow);border:5px solid #fff}
+.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:20px 0 8px;line-height:1.1}
+.hero h1 .bolt{color:var(--gold-dark)}
+.hero p.lead{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--muted);max-width:640px;margin:0 auto}
+.hero .cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 8px 20px rgba(245,185,33,.45)}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+section{padding:38px 0}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:24px;max-width:680px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px}
+.game-head{display:flex;gap:18px;align-items:center;padding:24px 24px 6px;flex-wrap:wrap}
+.game-head img.icon{width:84px;height:84px;border-radius:20px;object-fit:cover;box-shadow:var(--shadow)}
+.game-head h3{font-size:1.55rem;line-height:1.2}
+.badge{display:inline-block;background:#e9f7e3;color:#2e7d1e;font-weight:800;font-size:.78rem;padding:3px 11px;border-radius:999px;margin-top:6px}
+.badge.soon{background:#fff1cf;color:#9a6b00}
+.game-body{padding:10px 24px 24px}
+.game-body p{color:var(--muted);max-width:760px}
+.features{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.features span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 24px 24px}
+.shots img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.game-actions{padding:0 24px 26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{color:var(--muted);font-size:.92rem}
+.vault{background:linear-gradient(135deg,#141c33,#24335c);color:#f3ecd9;border-radius:var(--radius);padding:36px 30px;box-shadow:var(--shadow)}
+.vault h3{font-size:1.7rem;margin-bottom:8px}
+.vault p{color:#c9d2e8;max-width:680px}
+.vault .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.btn-red{background:#e62117;color:#fff}
+.btn-dark{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.35)}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.social a{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
+.social a:hover{transform:translateY(-3px)}
+.social .where{font-weight:800;font-size:1.05rem}
+.social .handle{color:var(--gold-dark);font-weight:700}
+.social .desc{color:var(--muted);font-size:.92rem;margin-top:4px}
+.about{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
+.about p{color:var(--muted);max-width:760px}
+.about p+p{margin-top:12px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:20px;color:var(--muted);font-size:.93rem}
+footer .cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{color:var(--gold-dark);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:640px){
+  .nav nav a{display:none}
+  .shots{grid-template-columns:1fr}
+  .hero{padding:40px 0 28px}
+  .hero .logo{width:140px;height:140px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <img src="assets/logo.jpg" alt="Logo Kacper Tworzy — litera K w żarówce">
+    <span class="brand">Kacper Tworzy</span>
+    <nav>
+      <a href="#gry" data-pl="Gry" data-en="Games">Gry</a>
+      <a href="#vault" data-pl="Untold Vault" data-en="Untold Vault">Untold Vault</a>
+      <a href="#kontakt" data-pl="Kontakt" data-en="Contact">Kontakt</a>
+      <span class="lang">
+        <button id="btn-pl" class="active" onclick="setLang('pl')">PL</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <img class="logo" src="assets/logo.jpg" alt="Logo Kacper Tworzy — litera K w żarówce">
+    <h1>Kacper Tworzy <span class="bolt">⚡</span></h1>
+    <p class="lead"
+       data-pl="Student, który nie ogarniał obwodów i statyki — więc zrobił o nich gry. Buduj, pal diody, zdobywaj XP i ucz się przez zabawę."
+       data-en="A student who struggled with circuits and statics — so he made games about them. Build, burn LEDs, earn XP and learn by playing.">
+      Student, który nie ogarniał obwodów i statyki — więc zrobił o nich gry. Buduj, pal diody, zdobywaj XP i ucz się przez zabawę.
+    </p>
+    <div class="cta">
+      <a class="btn btn-gold" href="https://kacper-tworzy.itch.io/mlody-elektryk" target="_blank" rel="noopener"
+         data-pl="▶ Zagraj za darmo" data-en="▶ Play for free">▶ Zagraj za darmo</a>
+      <a class="btn btn-ghost" href="https://www.tiktok.com/@kacper_tworzy" target="_blank" rel="noopener">TikTok @kacper_tworzy</a>
+    </div>
+  </div>
+
+  <section id="gry">
+    <h2 data-pl="Gry edukacyjne" data-en="Educational games">Gry edukacyjne</h2>
+    <p class="sub"
+       data-pl="Prawdziwe symulatory, nie suche zadania z podręcznika. Każda misja pokazuje kroki rozwiązania, a tryb „Policz sam” sprawdza, czy naprawdę ogarniasz."
+       data-en="Real simulators, not dry textbook exercises. Every mission shows the solution steps, and the “Solve it yourself” mode checks if you truly get it.">
+      Prawdziwe symulatory, nie suche zadania z podręcznika. Każda misja pokazuje kroki rozwiązania, a tryb „Policz sam” sprawdza, czy naprawdę ogarniasz.
+    </p>
+
+    <article class="game">
+      <div class="game-head">
+        <img class="icon" src="assets/elektryk-ikona.jpg" alt="Ikona gry Młody Elektryk">
+        <div>
+          <h3 data-pl="Młody Elektryk: obwody DC" data-en="Young Electrician: DC Circuits">Młody Elektryk: obwody DC</h3>
+          <span class="badge" data-pl="Dostępna za darmo" data-en="Available for free">Dostępna za darmo</span>
+        </div>
+      </div>
+      <div class="game-body">
+        <p data-pl="Buduj prawdziwe obwody prądu stałego: baterie, rezystory, żarówki i diody LED, które naprawdę się przepalają, gdy zapomnisz o rezystorze. 16 misji, 1660 XP, prawo Ohma i prawa Kirchhoffa krok po kroku — po polsku i po angielsku."
+           data-en="Build real DC circuits: batteries, resistors, bulbs and LEDs that really burn out when you forget the resistor. 16 missions, 1660 XP, Ohm's law and Kirchhoff's laws step by step — in Polish and English.">
+          Buduj prawdziwe obwody prądu stałego: baterie, rezystory, żarówki i diody LED, które naprawdę się przepalają, gdy zapomnisz o rezystorze. 16 misji, 1660 XP, prawo Ohma i prawa Kirchhoffa krok po kroku — po polsku i po angielsku.
+        </p>
+        <div class="features">
+          <span data-pl="16 misji" data-en="16 missions">16 misji</span>
+          <span data-pl="Prawdziwy solver DC" data-en="Real DC solver">Prawdziwy solver DC</span>
+          <span data-pl="Przepalane LED-y" data-en="Burnable LEDs">Przepalane LED-y</span>
+          <span data-pl="Kroki rozwiązania" data-en="Solution steps">Kroki rozwiązania</span>
+          <span>PL / EN</span>
+        </div>
+      </div>
+      <div class="shots">
+        <img src="assets/elektryk-1.jpg" alt="Młody Elektryk — działający obwód z żarówką" loading="lazy">
+        <img src="assets/elektryk-2.jpg" alt="Młody Elektryk — pracownia" loading="lazy">
+        <img src="assets/elektryk-3.jpg" alt="Młody Elektryk — lista poziomów" loading="lazy">
+      </div>
+      <div class="game-actions">
+        <a class="btn btn-gold" href="https://kacper-tworzy.itch.io/mlody-elektryk" target="_blank" rel="noopener"
+           data-pl="Zagraj na itch.io" data-en="Play on itch.io">Zagraj na itch.io</a>
+        <span class="note"
+              data-pl="Google Play: test zamknięty w toku — premiera wkrótce."
+              data-en="Google Play: closed test in progress — launch coming soon.">
+          Google Play: test zamknięty w toku — premiera wkrótce.
+        </span>
+      </div>
+    </article>
+
+    <article class="game">
+      <div class="game-head">
+        <img class="icon" src="assets/fizyka-ikona.jpg" alt="Ikona gry Po prostu fizyka">
+        <div>
+          <h3 data-pl="Po prostu fizyka" data-en="Just Physics">Po prostu fizyka</h3>
+          <span class="badge soon" data-pl="Wkrótce" data-en="Coming soon">Wkrótce</span>
+        </div>
+      </div>
+      <div class="game-body">
+        <p data-pl="Statyka i kinematyka bez bólu: belki, podpory, kratownice i ramy, które ugina­ją się i pękają pod obciążeniem. Przeciągaj siły, oglądaj reakcje i wykresy sił tnących oraz momentów gnących na żywo. 16 misji i tryb „Policz sam”."
+           data-en="Statics and kinematics without the pain: beams, supports, trusses and frames that bend and break under load. Drag forces around and watch reactions, shear and bending-moment diagrams live. 16 missions and a “Solve it yourself” mode.">
+          Statyka i kinematyka bez bólu: belki, podpory, kratownice i ramy, które ugina­ją się i pękają pod obciążeniem. Przeciągaj siły, oglądaj reakcje i wykresy sił tnących oraz momentów gnących na żywo. 16 misji i tryb „Policz sam”.
+        </p>
+        <div class="features">
+          <span data-pl="16 misji" data-en="16 missions">16 misji</span>
+          <span data-pl="Wykresy T / M" data-en="Shear / moment diagrams">Wykresy T / M</span>
+          <span data-pl="Kratownice i ramy" data-en="Trusses and frames">Kratownice i ramy</span>
+          <span data-pl="Kroki rozwiązania" data-en="Solution steps">Kroki rozwiązania</span>
+          <span>PL / EN</span>
+        </div>
+      </div>
+      <div class="shots">
+        <img src="assets/fizyka-1.jpg" alt="Po prostu fizyka — misja z kratownicą" loading="lazy">
+        <img src="assets/fizyka-2.jpg" alt="Po prostu fizyka — finał konstrukcyjny" loading="lazy">
+        <img src="assets/fizyka-3.jpg" alt="Po prostu fizyka — ekran startowy" loading="lazy">
+      </div>
+      <div class="game-actions">
+        <span class="note"
+              data-pl="Gra jest w produkcji. Obserwuj TikToka, żeby nie przegapić premiery."
+              data-en="The game is in production. Follow on TikTok so you don't miss the launch.">
+          Gra jest w produkcji. Obserwuj TikToka, żeby nie przegapić premiery.
+        </span>
+      </div>
+    </article>
+  </section>
+
+  <section id="vault">
+    <div class="vault">
+      <h3>🗝️ Untold Vault</h3>
+      <p data-pl="Po godzinach: krótkie filmy o tajemnicach i mrocznej historii — D.B. Cooper, Cicada 3301, Isdal Woman. Tylko udokumentowane fakty i pytania, na które nikt nie zna odpowiedzi."
+         data-en="After hours: short films about mysteries and dark history — D.B. Cooper, Cicada 3301, the Isdal Woman. Only documented facts and questions nobody can answer.">
+        Po godzinach: krótkie filmy o tajemnicach i mrocznej historii — D.B. Cooper, Cicada 3301, Isdal Woman. Tylko udokumentowane fakty i pytania, na które nikt nie zna odpowiedzi.
+      </p>
+      <div class="cta">
+        <a class="btn btn-red" href="https://youtube.com/@TheUntoldVaultFiles" target="_blank" rel="noopener">▶ YouTube</a>
+        <a class="btn btn-dark" href="https://www.tiktok.com/@theuntoldvaultfiles" target="_blank" rel="noopener">TikTok @theuntoldvaultfiles</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <h2 data-pl="Znajdź mnie" data-en="Find me">Znajdź mnie</h2>
+    <p class="sub"
+       data-pl="Kulisy tworzenia gier, historie ze studiów i nowe premiery — najpierw na TikToku."
+       data-en="Behind the scenes of game development, college stories and new releases — first on TikTok.">
+      Kulisy tworzenia gier, historie ze studiów i nowe premiery — najpierw na TikToku.
+    </p>
+    <div class="social">
+      <a href="https://www.tiktok.com/@kacper_tworzy" target="_blank" rel="noopener">
+        <div class="where">TikTok</div>
+        <div class="handle">@kacper_tworzy</div>
+        <div class="desc" data-pl="Gry i historie ze studiów" data-en="Games and college stories">Gry i historie ze studiów</div>
+      </a>
+      <a href="https://kacper-tworzy.itch.io/mlody-elektryk" target="_blank" rel="noopener">
+        <div class="where">itch.io</div>
+        <div class="handle">kacper-tworzy</div>
+        <div class="desc" data-pl="Zagraj w Młodego Elektryka za darmo" data-en="Play Young Electrician for free">Zagraj w Młodego Elektryka za darmo</div>
+      </a>
+      <a href="https://youtube.com/@TheUntoldVaultFiles" target="_blank" rel="noopener">
+        <div class="where">YouTube</div>
+        <div class="handle">@TheUntoldVaultFiles</div>
+        <div class="desc" data-pl="Untold Vault — tajemnice i mroczna historia" data-en="Untold Vault — mysteries and dark history">Untold Vault — tajemnice i mroczna historia</div>
+      </a>
+      <a href="mailto:kacpernatkanski167@gmail.com">
+        <div class="where" data-pl="E-mail" data-en="Email">E-mail</div>
+        <div class="handle">kacpernatkanski167@gmail.com</div>
+        <div class="desc" data-pl="Współpraca, testy gier, pytania" data-en="Collaboration, game testing, questions">Współpraca, testy gier, pytania</div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="about">
+      <h2 data-pl="O mnie" data-en="About me">O mnie</h2>
+      <p data-pl="Jestem Kacper, student Politechniki Łódzkiej. Na studiach miałem problem z obwodami elektrycznymi, statyką i kinematyką — zamiast kolejnego podręcznika zrobiłem gry, w których te tematy da się po prostu „przeklikać” i zrozumieć."
+         data-en="I'm Kacper, a student at Lodz University of Technology. I struggled with electric circuits, statics and kinematics — so instead of another textbook, I made games where you can click your way to understanding them.">
+        Jestem Kacper, student Politechniki Łódzkiej. Na studiach miałem problem z obwodami elektrycznymi, statyką i kinematyką — zamiast kolejnego podręcznika zrobiłem gry, w których te tematy da się po prostu „przeklikać” i zrozumieć.
+      </p>
+      <p data-pl="Wszystkie gry powstają w Godocie, z własną muzyką i dźwiękami syntezowanymi kodem. Jeśli jakaś misja uratuje Ci kolokwium — daj znać."
+         data-en="All games are made in Godot, with original music and sounds synthesized in code. If a mission saves your midterm — let me know.">
+        Wszystkie gry powstają w Godocie, z własną muzyką i dźwiękami syntezowanymi kodem. Jeśli jakaś misja uratuje Ci kolokwium — daj znać.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <span>© <span id="year"></span> Kacper Tworzy</span>
+    <span>
+      <a href="https://kacpernat1.github.io/mlody-elektryk/polityka-prywatnosci.html" target="_blank" rel="noopener"
+         data-pl="Polityka prywatności" data-en="Privacy policy">Polityka prywatności</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:kacpernatkanski167@gmail.com">kacpernatkanski167@gmail.com</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-pl]').forEach(function(el){
+    el.textContent = el.dataset[lang];
+  });
+  document.getElementById('btn-pl').classList.toggle('active', lang==='pl');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.title = lang==='pl'
+    ? 'Kacper Tworzy — gry edukacyjne i Untold Vault'
+    : 'Kacper Tworzy — educational games and Untold Vault';
+  try{ localStorage.setItem('kt-lang', lang); }catch(e){}
+}
+document.getElementById('year').textContent = new Date().getFullYear();
+try{
+  var saved = localStorage.getItem('kt-lang');
+  if(saved === 'en' || (!saved && !navigator.language.toLowerCase().startsWith('pl'))) setLang('en');
+}catch(e){}
+</script>
+</body>
+</html>
