@@ -66,9 +66,12 @@ h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:6px}
 .shots img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
 .game-actions{padding:0 24px 26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .note{color:var(--muted);font-size:.92rem}
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.pack{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
-.pack img.cover{width:100%;display:block;border-bottom:1px solid var(--line)}
+img{max-width:100%}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pack img.cover{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.pack-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 22px 4px}
+.pack-shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 .pack-body{padding:20px 22px 8px;flex:1}
 .pack-body h3{font-size:1.3rem;line-height:1.25}
 .pack-body p{color:var(--muted);margin-top:8px}
@@ -85,18 +88,18 @@ h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:6px}
 .vault .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
 .btn-red{background:#e62117;color:#fff}
 .btn-dark{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.35)}
-.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.social a{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.social a{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s;min-width:0;overflow:hidden}
 .social a:hover{transform:translateY(-3px)}
 .social .where{font-weight:800;font-size:1.05rem}
-.social .handle{color:var(--gold-dark);font-weight:700}
+.social .handle{color:var(--gold-dark);font-weight:700;overflow-wrap:anywhere;word-break:break-word}
 .social .desc{color:var(--muted);font-size:.92rem;margin-top:4px}
 .about{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
 .about p{color:var(--muted);max-width:760px}
 .about p+p{margin-top:12px}
 footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:20px;color:var(--muted);font-size:.93rem}
 footer .cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer a{color:var(--gold-dark);font-weight:700;text-decoration:none}
+footer a{color:var(--gold-dark);font-weight:700;text-decoration:none;overflow-wrap:anywhere;word-break:break-word}
 footer a:hover{text-decoration:underline}
 @media(max-width:640px){
   .nav nav a{display:none}
@@ -249,6 +252,11 @@ footer a:hover{text-decoration:underline}
             <span>Godot 4 · GDScript</span>
           </div>
         </div>
+        <div class="pack-shots">
+          <img src="assets/dc-kit-1.jpg" alt="DC Circuits Kit — solver obwodów DC" data-alt-pl="DC Circuits Kit — solver obwodów DC" data-alt-en="DC Circuits Kit — DC circuit solver" loading="lazy">
+          <img src="assets/dc-kit-2.jpg" alt="DC Circuits Kit — kod GDScript" data-alt-pl="DC Circuits Kit — kod GDScript" data-alt-en="DC Circuits Kit — GDScript code" loading="lazy">
+          <img src="assets/dc-kit-3.jpg" alt="DC Circuits Kit — generator zadań i misje" data-alt-pl="DC Circuits Kit — generator zadań i misje" data-alt-en="DC Circuits Kit — task generator and missions" loading="lazy">
+        </div>
         <div class="pack-actions">
           <div class="price">
             <span class="now" data-pl="9,89 USD" data-en="$9.89">9,89 USD</span>
@@ -277,6 +285,11 @@ footer a:hover{text-decoration:underline}
             <span data-pl="System misji i XP" data-en="Missions &amp; XP system">System misji i XP</span>
             <span>Godot 4 · GDScript</span>
           </div>
+        </div>
+        <div class="pack-shots">
+          <img src="assets/statics-kit-1.jpg" alt="Statics Kit — solver statyki belki" data-alt-pl="Statics Kit — solver statyki belki" data-alt-en="Statics Kit — beam statics solver" loading="lazy">
+          <img src="assets/statics-kit-2.jpg" alt="Statics Kit — kod GDScript" data-alt-pl="Statics Kit — kod GDScript" data-alt-en="Statics Kit — GDScript code" loading="lazy">
+          <img src="assets/statics-kit-3.jpg" alt="Statics Kit — generator zadań i misje" data-alt-pl="Statics Kit — generator zadań i misje" data-alt-en="Statics Kit — task generator and missions" loading="lazy">
         </div>
         <div class="pack-actions">
           <div class="price">
@@ -372,6 +385,9 @@ function setLang(lang){
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-pl]').forEach(function(el){
     el.textContent = el.dataset[lang];
+  });
+  document.querySelectorAll('[data-alt-pl]').forEach(function(el){
+    el.alt = lang==='pl' ? el.dataset.altPl : el.dataset.altEn;
   });
   document.getElementById('btn-pl').classList.toggle('active', lang==='pl');
   document.getElementById('btn-en').classList.toggle('active', lang==='en');
